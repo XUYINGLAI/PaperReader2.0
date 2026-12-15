@@ -46,6 +46,10 @@ docker compose ps
 
 - `PAPER_READER_MAX_UPLOAD_MB` 默认 50，按单个文件检查。`PAPER_READER_MAX_REQUEST_MB` 默认 51，按整个 HTTP 请求检查。多篇论文同批提交时要加上每份 PDF 和表单的总大小。遇到 413，优先分批上传。
 - 在 `.env` 设置 `PAPER_READER_LOW_MEMORY=1` 并重新创建服务即可启用低内存策略。它限制任务并行度和线程，Linux 版面识别还会复用推理缓冲区。容器的 CPU 和内存硬限额需另行配置。
-- [docker-compose.4gb.yml](../docker-compose.4gb.yml) 是历史镜像覆盖配置，固定使用 `2.0.0` 本地镜像且关闭源码构建。直接套用它会运行旧镜像。当前代码请用默认 Compose 文件构建。[LoRA 测试](PERFORMANCE.md) 只沿用了旧配置的资源限额。
+- [docker-compose.4gb.yml](../docker-compose.4gb.yml) 继承默认源码构建配置，后端限制为 2 CPU、3072 MiB，无额外交换空间，启用低内存模式。前端限 64 MiB。见 [LoRA 测试](PERFORMANCE.md)。在项目根目录运行本节末尾的命令构建并启动。后续启动仍需指定两个文件，默认双击脚本不会加载这些限额。
 
 首次翻译需要字体和模型，可选用 `docker compose exec backend /app/.venv/bin/babeldoc --warmup` 提前下载资源。该命令会访问网络并填充缓存。镜像构建成功和健康检查通过都不能单独证明全文翻译成功。
+
+~~~bash
+docker compose -f docker-compose.yml -f docker-compose.4gb.yml up -d --build --wait
+~~~

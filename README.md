@@ -196,7 +196,7 @@ SQLite 由后端直接读写，无需单独启动数据库容器。业务目录�
 | 多个小文件一起上传报 413 | Docker 版还会限制整批请求大小。先分批上传，确有需要时再调整请求上限。 |
 | 任务报 `No module named 'ijson'` | Windows 开发版重新执行 `uv sync --locked --python 3.12` 并重启。Docker 版从当前源码重新构建镜像。 |
 | 提示未启用 `stage-capture` | 原生版按 [扩展说明](docs/WINDOWS_NATIVE.md) 验证功能标志。Docker 版确认使用了当前仓库的 [Dockerfile](Dockerfile)。 |
-| 开了低内存模式却运行了旧版本 | [docker-compose.4gb.yml](docker-compose.4gb.yml) 固定使用历史 `2.0.0` 镜像并关闭源码构建。运行当前源码请使用默认 Compose 文件。 |
+| 怎样限制后端内存 | 使用 [4 GB 覆盖配置](docker-compose.4gb.yml)，按 [Docker 指南](docs/DOCKER_SETUP.md) 启动。它继承默认镜像与构建配置。 |
 
 ## 开发与测试
 
