@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.gif binary
+*.pyd binary
+*.woff2 binary
+vendor/PDFMathTranslate-next/** linguist-vendored
+vendor/babeldoc-stage-capture/** linguist-vendored

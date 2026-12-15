@@ -1,0 +1,23 @@
+[project]
+name = "paper-reader"
+version = "2.0.1"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pdf2zh-next==2.10.2",
+  "babeldoc==0.7.1",
+  "fastapi>=0.115.12,<1",
+  "uvicorn>=0.34.2,<1",
+  "python-multipart>=0.0.22,<1",
+  "sqlalchemy>=2.0.44,<2.1",
+  "python-dotenv>=1.1,<2",
+  "gradio==5.35.0", # 上游 GUI 的 show_progress_on 需要较新的 Gradio 5
+  "huggingface-hub>=0.27,<1", # Gradio 5 仍使用 HfFolder
+  "ijson==3.4.0.post0",
+]
+
+[tool.uv.sources]
+pdf2zh-next = { path = "vendor/PDFMathTranslate-next" }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

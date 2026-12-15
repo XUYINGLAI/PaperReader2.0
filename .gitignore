@@ -1,0 +1,84 @@
+# 私有配置和密钥。仅保留项目根目录的空模板。
+.env
+.env.*
+!/.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+.pypirc
+/secrets/
+
+# 账号、论文、译文、缓存和本地验收
+/data/
+/data-*/
+/.acceptance/
+/pdf2zh_files/
+/uploads/
+/outputs/
+/backups/
+/cache/
+/logs/
+*.pdf
+*.glossary.csv
+*.jsonl
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sql
+*.dump
+*.log
+*.log.*
+*.onnx
+*.safetensors
+
+# 备份和归档
+*.bak
+*.backup
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.*
+*.tgz
+*.gz
+
+# Python、前端依赖与本机构建
+.venv/
+venv/
+__pycache__/
+*.py[co]
+# 本地编译的 .pyd 可能包含开发机绝对路径，见 docs/WINDOWS_NATIVE.md
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+node_modules/
+.vite/
+*.tsbuildinfo
+coverage/
+/frontend/dist/
+/frontend/public/pdfjs/
+
+# 原始开发副本中有嵌套 Git 仓库。首次建仓按 docs/REPOSITORY.md 显式加入引擎。
+/vendor/PDFMathTranslate-next/
+
+# 编辑器及操作系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+~$*

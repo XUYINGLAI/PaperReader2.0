@@ -1,0 +1,17 @@
+services:
+  backend:
+    image: paper-reader-backend:2.0.0
+    build: !reset null
+    pull_policy: never
+    cpus: 2
+    mem_limit: 3072m
+    memswap_limit: 3072m
+    environment:
+      PAPER_READER_LOW_MEMORY: "1"
+  frontend:
+    image: paper-reader-frontend:2.0.0
+    build: !reset null
+    pull_policy: never
+    mem_limit: 64m
+    memswap_limit: 64m
+
